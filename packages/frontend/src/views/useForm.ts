@@ -10,7 +10,7 @@ const getDownloadUrl = (
   originalUrl: string,
   serverUrl: string | undefined,
 ): string => {
-  if (!serverUrl) return originalUrl;
+  if (serverUrl === undefined || serverUrl === "") return originalUrl;
 
   try {
     const original = new URL(originalUrl);
@@ -101,14 +101,26 @@ export const useForm = () => {
 
     switch (message.kind) {
       case "connected": {
-        const effectiveUrl = getDownloadUrl(message.downloadUrl, serverUrl.value);
-        addLog("WatchServer", JSON.stringify({ ...message, downloadUrl: effectiveUrl }));
+        const effectiveUrl = getDownloadUrl(
+          message.downloadUrl,
+          serverUrl.value,
+        );
+        addLog(
+          "WatchServer",
+          JSON.stringify({ ...message, downloadUrl: effectiveUrl }),
+        );
         await onConnected(message.packageId, message.downloadUrl);
         break;
       }
       case "rebuild": {
-        const effectiveUrl = getDownloadUrl(message.downloadUrl, serverUrl.value);
-        addLog("WatchServer", JSON.stringify({ ...message, downloadUrl: effectiveUrl }));
+        const effectiveUrl = getDownloadUrl(
+          message.downloadUrl,
+          serverUrl.value,
+        );
+        addLog(
+          "WatchServer",
+          JSON.stringify({ ...message, downloadUrl: effectiveUrl }),
+        );
         await onRebuild(message.downloadUrl);
         break;
       }
