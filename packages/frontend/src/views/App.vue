@@ -30,12 +30,12 @@ const {
       pt:content:class="h-full"
     >
       <template #title>
-        <h1 class="text-lg">Devtools</h1>
+        <h1 class="text-heading">Devtools</h1>
       </template>
       <template #content>
         <div class="flex flex-col gap-4 h-full">
           <div class="flex flex-col gap-2">
-            <label for="server-url" class="text-sm text-surface-300"
+            <label for="server-url" class="text-caption text-fg-subtle"
               >Server URL</label
             >
             <InputGroup>
@@ -90,7 +90,7 @@ const {
           </div>
           <div class="flex-1 flex flex-col gap-2">
             <div class="flex items-end justify-between">
-              <label for="logs" class="text-sm text-surface-300">Logs</label>
+              <label for="logs" class="text-caption text-fg-subtle">Logs</label>
               <Button severity="danger" label="Clear" @click="onClearLogs" />
             </div>
             <TextArea
